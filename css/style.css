@@ -1,0 +1,184 @@
+:root {
+    --bg-primary:    #0f0f1a;
+    --bg-secondary:  #1a1a2e;
+    --bg-card:       #16213e;
+    --bg-glass:      rgba(15, 15, 26, 0.85);
+    --accent:        #ff4d5a;
+    --accent-alt:    #6c63ff;
+    --accent-glow:   rgba(255, 77, 90, 0.18);
+    --accent-alt-glow: rgba(108, 99, 255, 0.18);
+    --text-primary:  #eaeaea;
+    --text-muted:    #9ca3af;
+    --text-white:    #ffffff;
+    --border:        rgba(255, 255, 255, 0.08);
+    --border-accent: rgba(108, 99, 255, 0.3);
+    --font-sans:     'Inter', sans-serif;
+    --font-mono:     'Fira Code', monospace;
+    --transition:    all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+    --radius:        12px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+::selection {
+    background-color: var(--accent-alt);
+    color: var(--text-white);
+}
+
+/* ── Section ── */
+.section {
+    padding: 80px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-family: var(--font-sans);
+    font-size: clamp(22px, 4vw, 28px);
+    font-weight: 600;
+    color: var(--text-white);
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: -0.01em;
+}
+
+.section-title .bracket {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 400;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    height: 1px;
+    flex: 1;
+    max-width: 280px;
+    background: linear-gradient(90deg, var(--border-accent), transparent);
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 36px;
+    margin-top: -28px;
+}
+
+/* ── Buttons ── */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-white);
+    background: linear-gradient(135deg, var(--accent), #e0283b);
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 1.8rem;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+    cursor: pointer;
+    letter-spacing: 0.01em;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--accent-glow);
+}
+
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-alt);
+    background: transparent;
+    border: 1.5px solid var(--accent-alt);
+    border-radius: 8px;
+    padding: 0.8rem 1.8rem;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.btn-outline:hover {
+    background: var(--accent-alt-glow);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--accent-alt-glow);
+}
+
+.btn-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+/* ── Fade-in animation ── */
+.fade-in {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ── Hidden utility ── */
+.hidden { display: none !important; }
+
+/* ── Footer ── */
+.footer {
+    text-align: center;
+    padding: 32px 24px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+}
+
+.footer-heart {
+    color: var(--accent);
+    display: inline-block;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--accent-alt); }
